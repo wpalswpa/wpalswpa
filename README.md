@@ -2,7 +2,7 @@
 
 **모델 점수에서 멈추지 않고, 쓰는 사람이 그 답을 믿어도 되는지까지 재는 개발자입니다.**
 
-AI가 자료를 어떤 순서로 얼마나 읽을지 도구로 정하고, 그 답이 원본과 맞는지 잽니다. 모델은 ONNX 파일로 바꿔 앱과 AWS 서버에 배포하고, 기준을 넘는 모델만 교체되게 합니다.
+AI가 자료를 어떤 순서로 얼마나 읽을지 도구로 정하고, 그 답이 원본과 맞는지 잽니다. 모델은 ONNX로 바꿔 AWS 서버와 앱에 배포하고, 기준을 넘는 모델만 교체되게 합니다.
 
 ## 대표 작업
 
@@ -19,14 +19,14 @@ AI가 자료를 어떤 순서로 얼마나 읽을지 도구로 정하고, 그 �
 
 ### 2. [페이스메이커: 리그 오브 레전드 승률 코치](https://github.com/wpalswpa/lol-pacemaker/releases/tag/v0.2.2)
 
-`ML` `ONNX` `MLOps` `데스크톱 앱`
+`ML` `ONNX` `MLOps` `AWS` `데스크톱 앱`
 
-경기 중에 이길 확률과 다음 행동을 띄워 주는 데스크톱 앱입니다. 모델 학습은 4인 팀으로, 이후 교체 관문과 앱은 개인으로 진행했습니다.
+경기 중에 이길 확률과 다음 행동을 띄워 주는 데스크톱 앱입니다. 팀 프로젝트의 모델에서 시작해, 미니프로젝트에서 AWS 서버에 올렸고, 이후 실제로 배포하려고 앱으로 옮겼습니다.
 
-- **모델 선택(팀):** 경기 9,879판으로 모델 8종을 비교했습니다. 정확도가 비슷한 두 모델 중, 확률을 극단으로 몰지 않는 로지스틱 회귀를 골랐습니다(극단 확률 경기 4.9% 대 63.6%).
-- **ONNX 교체 관문:** 새 모델은 단순 규칙보다 확률 오차가 작고, ONNX로 바꾼 뒤 결과 차이가 0.0001 이하일 때만 올라갑니다. 이 기준으로 코드를 다시 배포하지 않고 모델을 바꿨고, 과적합한 딥러닝은 막았습니다.
-- **앱:** 실제 랭크 경기로 다시 학습한 ONNX 모델을 서버 없이 앱 안에서 바로 계산합니다. Windows·macOS 설치판으로 공개했습니다.
-- [모델 학습(팀)](https://github.com/wpalswpa/lol-win-prediction) · [교체 관문(MLOps)](https://github.com/wpalswpa/lol-pacemaker-mlops) · [앱 저장소](https://github.com/wpalswpa/lol-pacemaker)
+- **모델 선택(4인 팀):** 경기 9,879판으로 모델 8종을 비교했습니다. 정확도가 비슷한 두 모델 중, 확률을 극단으로 몰지 않는 로지스틱 회귀를 골랐습니다(극단 확률 경기 4.9% 대 63.6%).
+- **AWS 서버와 교체 관문(미니프로젝트, 개인):** 모델을 ONNX로 바꿔 AWS Lightsail 서버에서 서빙했습니다. 새 모델은 단순 규칙보다 확률 오차가 작고 ONNX 변환 뒤 차이가 0.0001 이하일 때만 올라갑니다. 코드는 그대로 두고 모델만 바꿨고, 옛 모델로 16초 만에 되돌렸습니다.
+- **실제 배포(개인):** 경기 중 2초마다 확률을 다시 계산하므로, 모델을 앱 안으로 옮겨 서버 없이 계산하게 했습니다. 서버 왕복과 서버 비용이 없어지고, 경기 기록도 PC 밖으로 나가지 않습니다. 실제 랭크 경기로 다시 학습해 Windows·macOS 설치판을 공개했고, 내려받기 페이지는 GitHub Pages에 둡니다.
+- [모델 학습(팀)](https://github.com/wpalswpa/lol-win-prediction) · [AWS 서버 판](https://github.com/wpalswpa/lol-pacemaker-mlops) · [앱 저장소](https://github.com/wpalswpa/lol-pacemaker)
 
 ### 3. [우리 아이 미술관: 아이 그림을 움직이는 작품으로 바꿔 거는 3D 미술관](https://github.com/wpalswpa/kids-art-museum-serving-evidence)
 
@@ -38,27 +38,21 @@ AI가 자료를 어떤 순서로 얼마나 읽을지 도구로 정하고, 그 �
 - **실패 처리:** 그림 문제는 다시 돌리지 않고, 서버 문제만 세 번까지 시도합니다. 서버 오류 10건을 일부러 넣었을 때 그림 문제로 잘못 기록된 건은 없었습니다.
 - [공개 재현](https://github.com/wpalswpa/kids-art-museum-serving-evidence) · [팀 저장소](https://github.com/kids-gallery/uri-gallery)
 
-### 4. [AWS 모델 배포 실습: 모델 교체와 되돌리기](https://github.com/wpalswpa/eta-mini-aws)
+### 4. [상담 음성 전사와 LLM 우울 위험 분류: 학술대회 발표 연구](https://github.com/wpalswpa/stt-llm-depression-screening)
 
-`AWS Lightsail` `S3 버킷` `GitHub Actions` `ONNX`
+`Whisper` `LLM 분류` `평가 검증`
 
-MLOps 과정의 배달 도착 시간 예측 실습 서비스(가상 데이터)에 AWS 배포와 모델 교체 흐름을 붙였습니다.
+상담 음성으로 우울 위험을 미리 가려낼 수 있는지 본 비임상 연구입니다. 2025 한국통신학회 하계종합학술발표회에서 제1저자로 발표했습니다.
 
-- **배포:** AWS Lightsail 서버에 Docker Compose로 서비스를 띄우고, 서버 안의 GitHub Actions 러너가 배포합니다.
-- **모델 교체:** 다시 학습하고 품질 관문을 넘으면 ONNX로 바꿉니다. 원본과 ONNX, Go·Rust 서버가 같은 답을 내야 새 버전으로 올라갑니다.
-- **되돌리기:** 모델 버전은 버킷에 한 번 올리면 고치지 않고, 지금 쓰는 판은 포인터 파일 하나가 가리킵니다. 그래서 이미지는 그대로 두고 옛 판으로 바로 되돌릴 수 있습니다.
-
-## 그 밖의 작업
-
-| 작업 | 내용 |
-|---|---|
-| [상담 음성 전사와 LLM 분류 평가](https://github.com/wpalswpa/stt-llm-depression-screening) | 학술대회에서 발표한 상담 음성 전사·LLM 분류 비교의 평가 코드. 빈 전사가 오류율 평균에서 빠지던 처리를 바로잡고, 공개 한국어 음성으로 Whisper 크기별 오류율과 전사 시간을 비교했습니다. 비임상 연구입니다 |
-| [치매 위험 스크리닝](https://github.com/wpalswpa/dementia-screening) | 5일 교육 팀 프로젝트. 활동·수면 지표로 위험군을 나누고 데이터 누수를 점검했습니다 |
+- **연구:** 상담 음성 5,000건(우울·비우울 각 2,500건)을 Whisper로 글로 옮기고, GPT-3.5-turbo와 GPT-4o로 우울 위험을 분류했습니다. GPT-4o는 정밀도 0.82로 잘못 짚는 일이 적었지만, 재현율 0.19로 실제 우울을 많이 놓쳤습니다.
+- **발표 뒤 오류 분석:** 평가 코드를 다시 점검해, 전사가 비면 오류율 평균에서 빠지고 정답 파일의 첫 구간만 읽던 처리를 확인했습니다. 저장된 전사 4,999건으로 다시 계산해, 고치기 전후 값이 같아 발표 결과에는 영향이 없음을 확인했습니다.
+- **모델 크기 재확인:** 가장 작은 모델(tiny)로 시작했지만 전사 오류가 눈에 띄었습니다. 공개 낭독 음성 457문장으로 크기를 비교하니 단어 오류율이 tiny 0.592, small 0.389, large-v3 0.316이었고, 전사 시간까지 보면 small이 알맞았습니다.
+- **배운 것:** 평균 수치 하나로는 빠진 사례도, 놓친 사례도 보이지 않았습니다. 그래서 이후 작업에서는 평균만 보지 않고, 무엇이 빠지고 무엇을 놓치는지를 따로 잽니다.
 
 ## 다룬 것
 
 | 영역 | 도구 |
 |---|---|
 | LLM·에이전트 | MCP, RAG, PostgreSQL·pgvector, QLoRA, 문서 파싱 |
-| 모델·배포 | scikit-learn, ONNX Runtime, GitHub Actions, AWS Lightsail·S3, Docker Compose |
+| 모델·배포 | scikit-learn, ONNX Runtime, Whisper, GitHub Actions, AWS Lightsail, Docker Compose |
 | 서비스 | TypeScript, Express, OpenAPI, Playwright, pytest |
