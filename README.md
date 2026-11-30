@@ -28,11 +28,11 @@ AI가 자료를 어떤 순서로 얼마나 읽을지 도구로 정하고, 그 �
 - **앱:** 실제 랭크 경기로 다시 학습한 ONNX 모델을 서버 없이 앱 안에서 바로 계산합니다. Windows·macOS 설치판으로 공개했습니다.
 - [모델 학습(팀)](https://github.com/wpalswpa/lol-win-prediction) · [교체 관문(MLOps)](https://github.com/wpalswpa/lol-pacemaker-mlops) · [앱 저장소](https://github.com/wpalswpa/lol-pacemaker)
 
-### 3. [우리 아이 미술관: AI 변환이 느리고 실패해도 화면이 비지 않게](https://github.com/wpalswpa/kids-art-museum-serving-evidence)
+### 3. [우리 아이 미술관: 아이 그림을 움직이는 작품으로 바꿔 거는 3D 미술관](https://github.com/wpalswpa/kids-art-museum-serving-evidence)
 
 `TypeScript` `비동기 작업 큐` `Docker Compose` `CI`
 
-보호자가 올린 아이 그림을 AI로 움직이는 작품으로 바꿔 3D 미술관에 거는 4인 팀 서비스입니다. 저는 서버·작업 처리·자동 검사를 맡았고, 그 처리 규칙을 개인 공개 재현으로 다시 만들었습니다.
+보호자가 아이 그림을 올리면 AI가 움직이는 작품으로 바꿔 3D 미술관에 겁니다. 4인 팀 서비스에서 저는 서버·작업 처리·자동 검사를 맡았고, 그 처리 규칙을 개인 공개 재현으로 다시 만들었습니다.
 
 - **기다림:** 변환에 최대 7분이 걸려, 올리는 즉시 원본 그림을 먼저 겁니다. AI 결과는 보호자가 확인하면 바꿔 겁니다.
 - **실패 처리:** 그림 문제는 다시 돌리지 않고, 서버 문제만 세 번까지 시도합니다. 서버 오류 10건을 일부러 넣었을 때 그림 문제로 잘못 기록된 건은 없었습니다.

@@ -16,7 +16,7 @@
 |---|---|---|---|
 | 1 | 피넛: AI가 보험 약관을 찾아 읽는 조회 도구 | MCP · RAG · 문서 파싱 · QLoRA · PostgreSQL | `pnut-rag-evidence` |
 | 2 | 페이스메이커: 모델 학습(팀) → ONNX 교체 관문 → 데스크톱 앱(개인) | ML · ONNX · MLOps · 데스크톱 앱 | `lol-win-prediction`, `lol-pacemaker-mlops`, `lol-pacemaker` 릴리스 |
-| 3 | 우리 아이 미술관: 변환이 느리고 실패해도 화면이 비지 않게 | TypeScript · 비동기 작업 큐 · Docker Compose · CI | `kids-art-museum-serving-evidence`, 팀 저장소 |
+| 3 | 우리 아이 미술관: 아이 그림을 움직이는 작품으로 바꿔 거는 3D 미술관 | TypeScript · 비동기 작업 큐 · Docker Compose · CI | `kids-art-museum-serving-evidence`, 팀 저장소 |
 | 4 | AWS 모델 배포 실습: Lightsail 배포와 ONNX 모델 교체·되돌리기 | AWS Lightsail · S3 버킷 · GitHub Actions · ONNX | `eta-mini-aws` |
 | 그 밖 | 상담 음성 전사·LLM 분류 평가(학술대회 발표), 치매 위험 스크리닝 | | 각 저장소 |
 
@@ -24,6 +24,7 @@
 - ONNX와 AWS 배포 경험이 묻히지 않게 둘째 줄과 4번 항목에서 드러낸다(사용자 11/30 "onnx나 aws 경험이 묻히는데").
 - 수치는 작업별 원천 기록과 지원 서류에 쓴 값만 쓰고, 각 근거 저장소의 기록과 맞춘다.
 - 문장은 서류 규칙을 따른다: 한 문장에 사실 하나, 처음 보는 말은 풀어 쓴다.
+- 작품 제목은 그 작품이 무엇인지를 말한다(목표나 '-게'로 끝나는 구호로 쓰지 않는다, 사용자 11/30). 한 일과 결과는 아래 불릿에 쓴다.
 
 ## 쓰지 않는 것
 
