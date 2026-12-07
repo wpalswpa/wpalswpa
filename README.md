@@ -2,18 +2,18 @@
 
 **모델 점수에서 멈추지 않고, 쓰는 사람이 그 답을 믿어도 되는지까지 재는 개발자입니다.**
 
-AI가 자료를 어떤 순서로 얼마나 읽을지 도구로 정하고, 그 답이 원본과 맞는지 잽니다. 모델은 ONNX로 바꿔 AWS 서버와 앱에 배포하고, 기준을 넘는 모델만 교체되게 합니다.
+원본 문서를 모아 정제해 데이터베이스에 쌓고, AI가 어떤 순서로 얼마나 읽을지 도구로 정한 뒤 그 답이 원본과 맞는지 잽니다. 모델은 ONNX로 바꿔 AWS 서버와 앱에 배포하고, 기준을 넘는 모델만 교체되게 합니다.
 
 ## 대표 작업
 
 ### 1. [피넛: AI가 보험 약관을 찾아 읽는 조회 도구](https://github.com/wpalswpa/pnut-rag-evidence)
 
-`MCP` `RAG` `문서 파싱` `QLoRA` `PostgreSQL`
+`Python` `FastAPI` `PostgreSQL` `문서 파싱` `MCP` `QLoRA`
 
 보험 가입자의 보장 질문에 약관 근거를 찾아 답하는 개인 서비스입니다. 약관 하나는 천 쪽을 넘기도 해서, 통째로 AI에게 주면 다른 상품 내용이 섞이고 분량도 넘칩니다.
 
-- **조회 도구(MCP):** AI가 약관 고르기 → 목차 보기 → 조항 찾기 → 원문 읽기 네 단계로 필요한 조항만 꺼내 읽게 했습니다. 1,344쪽 약관에서 네 번 호출로 10,704자(원문의 0.3%)만 읽고 지급 조항에 닿았습니다.
-- **원문 읽기:** 기존 추출기는 약관 속 표를 하나도 읽지 못했습니다. 글자와 표를 따로 읽게 바꿔, 규칙을 만들 때 쓰지 않은 20쪽의 표 칸 285개를 모두 바르게 읽었습니다.
+- **수집·정제·적재:** 보험사 20곳 공시실에서 `robots.txt`와 요청 간격을 지키며 약관을 모아 PostgreSQL 하나에 1,304건(특약 58,973개)을 담았습니다. 기존 추출기가 읽지 못하던 약관 표는 글자와 표를 따로 읽고 엇갈린 칸만 이미지로 판정해, 검증 20쪽의 표 285칸을 모두 맞혔습니다.
+- **검색·조회 도구(FastAPI·MCP):** 판본별로 약관을 먼저 골라 다른 약관 섞임을 24건에서 0건으로 줄였고, 실행 계획을 고쳐 질문당 검색 시간을 16초에서 1.9초로 줄였습니다. 웹 서비스와 MCP 서버가 같은 조회 함수를 쓰며, 1,344쪽 약관에서 네 번 호출로 10,704자(원문의 0.3%)만 읽고 지급 조항에 닿았습니다.
 - **답 검증:** 답변 모델은 형식 검사를 94% 통과했지만, 답에 적은 특약 이름·쪽 번호 일부가 약관에 없었습니다. 이 대조를 채점 기준으로 삼아 모델과 학습 예시를 바꿔 21.3%를 4.8%로 줄였습니다.
 - [실제 호출 기록](https://github.com/wpalswpa/pnut-rag-evidence/blob/main/docs/mcp.md) · [답의 근거 대조](https://github.com/wpalswpa/pnut-rag-evidence/blob/main/docs/answer-check.md)
 
@@ -53,6 +53,6 @@ AI가 자료를 어떤 순서로 얼마나 읽을지 도구로 정하고, 그 �
 
 | 영역 | 도구 |
 |---|---|
-| LLM·에이전트 | MCP, RAG, PostgreSQL·pgvector, QLoRA, 문서 파싱 |
-| 모델·배포 | scikit-learn, ONNX Runtime, Whisper, GitHub Actions, AWS Lightsail, Docker Compose |
-| 서비스 | TypeScript, Express, OpenAPI, Playwright, pytest |
+| 데이터·LLM | Python, PostgreSQL·pgvector, 문서 파싱, MCP, RAG, QLoRA |
+| 모델·배포 | scikit-learn, PyTorch, ONNX Runtime, Whisper, GitHub Actions, AWS Lightsail, Docker Compose |
+| 서비스 | FastAPI, TypeScript, Express, OpenAPI, Playwright, pytest |
