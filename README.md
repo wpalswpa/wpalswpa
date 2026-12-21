@@ -4,16 +4,16 @@
 
 ## 대표 작업
 
-### 1. [피넛: 보험 약관 구조화·검색·인용 검증 AI 서비스](https://github.com/wpalswpa/pnut-rag-evidence)
+### 1. [피넛(pnut) · CoreShell: 일상어로 놓치기 쉬운 보험 담보와 약관 원문을 찾는 서비스](https://github.com/wpalswpa/pnut)
 
-`Python` `FastAPI` `PostgreSQL` `문서 파싱` `MCP` `QLoRA`
+`Python` `FastAPI` `PostgreSQL·pgvector` `RAG·온톨로지` `모델 증류·학습` `AWS·GCP` `Docker·Kubernetes·MLflow`
 
-보험 가입자의 보장 질문에 공식 약관 근거를 찾아 답하는 개인 서비스입니다. 약관이 천 쪽을 넘고 표가 복잡해, 기본 RAG 대신 수집·파싱·검색·평가 파이프라인을 직접 설계했습니다.
+보험 가입자가 일상어로 사고·치료 상황을 적으면 놓치기 쉬운 담보, 약관 원문 조항·쪽수, 병원 서류, 유사 분쟁사례를 단정 없이 안내하는 비로그인 오픈 베타 서비스입니다. 데이터 수집과 DB 설계부터 온톨로지·RAG·모델 학습·클라우드·무중단 배포·운영까지 전 과정을 직접 구축했습니다.
 
-- **수집·정제·적재:** 보험사 20곳 공시실에서 `robots.txt`와 요청 간격을 지키며 약관·분쟁사례 1,304건(특약 58,973개)을 PostgreSQL 하나에 담았습니다. 글자와 표를 분리하고 엇갈린 칸만 이미지로 판정해 검증 20쪽의 표 285칸을 모두 맞혔습니다.
-- **검색·조회 도구(FastAPI·MCP):** 판본별로 약관을 먼저 골라 다른 약관 섞임을 24건에서 0건으로 줄였고, DB 실행 계획을 고쳐 질문당 검색 시간을 16초에서 1.9초로 줄였습니다. 1,344쪽 약관에서 4단계 조회로 원문의 0.3%(10,704자)만 읽고 지급 조항에 닿았습니다.
-- **인용 검증(QLoRA):** 형식 통과율(94%) 뒤에 숨은 거짓 인용을 잡으려 144문항 원문 대조 평가기를 먼저 만들고, 같은 8B 모델의 인용 오류를 10.5%에서 4.8%로 낮췄습니다(악화한 DPO·효과 0인 후처리 가드는 폐기).
-- [실제 호출 기록](https://github.com/wpalswpa/pnut-rag-evidence/blob/main/docs/mcp.md) · [답의 근거 대조](https://github.com/wpalswpa/pnut-rag-evidence/blob/main/docs/answer-check.md)
+- **데이터 엔지니어링·DB 단일화(AWS PostgreSQL):** 보험사 19곳 공식 공시실 약관 758,031조항과 분쟁사례 733건을 중복 해시 제거 후 적재했습니다. 51,621개 특약 3-Way 실측에서 PostgreSQL 관계표(중앙값 171.86ms)가 Neo4j(1,471.97ms)보다 약 8.6배 빠르고 정답률(10/10)도 같아 PostgreSQL 단일 스택을 선택했습니다.
+- **온톨로지·RAG·사실 잠금(CoreShell):** 69,402건 특약을 3축 체계로 분류해 미분류율을 56.31%에서 8.20%로 낮췄습니다. 고유 실약관 1,000조항 Fact-Lock 평가에서 인용 일치 100%, 단정 표현 0%, 통과율 99.8%(Qwen3-14B)를 확인했습니다.
+- **모델 학습·클라우드·무중단 배포(Docker·Kubernetes·MLflow·GCP):** 무누수 홀드아웃 34,200쌍 기반 2-Teacher 증류(M2-d)로 E2E 속도를 8.4배 단축(58.5ms)했습니다. 2단계 Docker 빌드와 MLflow 게이트로 기준 미달 모델(R1·R4)을 자동 차단했고, 장애 주입(R5) 후 롤백까지 클러스터 내부 요청 335건 중 비정상 응답 0건을 확인했습니다. 비식별 운영 로그는 GCP BigQuery에 일일 파티션 적재합니다.
+- [오픈 베타 서비스](https://p11.axcamp.com/) · [아키텍처와 설계 판단](https://github.com/wpalswpa/pnut/blob/main/docs/ARCHITECTURE.md) · [실측 검증 리포트](https://github.com/wpalswpa/pnut/blob/main/docs/VERIFICATION.md)
 
 ### 2. [페이스메이커: 리그 오브 레전드 실시간 승률·코칭 앱](https://github.com/wpalswpa/lol-pacemaker)
 
@@ -48,6 +48,6 @@
 
 | 영역 | 도구 |
 |---|---|
-| 데이터·LLM | Python, PostgreSQL·pgvector, 문서 파싱, MCP, RAG, QLoRA |
-| 모델·배포 | scikit-learn, PyTorch, ONNX Runtime, Whisper, GitHub Actions, AWS Lightsail, Docker Compose |
-| 서비스 | FastAPI, TypeScript, Express, OpenAPI, Playwright, pytest |
+| 데이터·RAG·온톨로지 | Python, PostgreSQL·pgvector, 문서 파싱, RAG, 온톨로지 설계, Fact-Lock, BigQuery |
+| 모델·MLOps | PyTorch, QLoRA, 지식 증류, scikit-learn, ONNX Runtime, MLflow, Docker, Kubernetes, Airflow |
+| 클라우드·서비스 | AWS(EC2·S3·Lightsail), GCP(Cloud Run GPU·BigQuery), FastAPI, TypeScript, GitHub Actions, Playwright, pytest |
